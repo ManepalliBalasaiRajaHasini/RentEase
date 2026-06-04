@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">RentEase Admin</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="products.html">Products</a></li>
+
+<li><a href="support.html">Support</a></li>
+
+</ul>
+
+</nav>
+
+<div class="cart-container">
+
+<h1>Admin Dashboard</h1>
+
+<div class="dashboard-cards">
+
+<div class="card">
+<h2 id="totalRentals">0</h2>
+<p>Total Rentals</p>
+</div>
+
+<div class="card">
+<h2 id="totalRequests">0</h2>
+<p>Support Requests</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let rentals =
+JSON.parse(localStorage.getItem("rentals")) || [];
+
+document.getElementById("totalRentals")
+.innerText = rentals.length;
+
+let requests =
+JSON.parse(localStorage.getItem("supportRequests")) || [];
+
+document.getElementById("totalRequests")
+.innerText = requests.length;
+
+</script>
+
+</body>
+
+</html>

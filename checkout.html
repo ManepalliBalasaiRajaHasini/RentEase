@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">RentEase</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="products.html">Products</a></li>
+<li><a href="cart.html">Cart</a></li>
+<li><a href="rentals.html">Rentals</a></li>
+</ul>
+
+</nav>
+
+<div class="auth-container">
+
+<h1>Checkout</h1>
+
+<form id="checkoutForm">
+
+<input
+type="text"
+id="customerName"
+placeholder="Full Name"
+required>
+
+<input
+type="text"
+id="address"
+placeholder="Delivery Address"
+required>
+
+<input
+type="date"
+id="deliveryDate"
+required>
+<select id="paymentMethod">
+
+<option>
+UPI
+</option>
+
+<option>
+Credit Card
+</option>
+
+<option>
+Cash On Delivery
+</option>
+
+</select>
+
+<button type="submit">
+Place Order
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+document
+.getElementById("checkoutForm")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const order = {
+
+name: document.getElementById("customerName").value,
+
+address: document.getElementById("address").value,
+
+date: document.getElementById("deliveryDate").value,
+
+orderedOn: new Date().toLocaleDateString()
+
+};
+
+let rentals =
+JSON.parse(localStorage.getItem("rentals")) || [];
+
+rentals.push(order);
+
+localStorage.setItem(
+"rentals",
+JSON.stringify(rentals)
+);
+
+localStorage.removeItem("cart");
+
+alert("✅ Order Placed Successfully!");
+
+window.location.href = "rentals.html";
+
+});
+const payment =
+
+document
+.getElementById(
+"paymentMethod"
+).value;
+
+</script>
+
+</body>
+
+</html>

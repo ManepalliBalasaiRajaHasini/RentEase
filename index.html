@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentEase</title>
+
+```
+<link rel="stylesheet" href="style.css">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    rel="stylesheet">
+```
+
+</head>
+
+<body>
+
+```
+<nav>
+
+    <div class="logo">
+        RentEase
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="index.html">Home</a></li>
+
+        <li><a href="products.html">Products</a></li>
+
+        <li><a href="cart.html">Cart</a></li>
+
+        <li id="userMenu">
+            <a href="login.html">Login</a>
+        </li>
+<li><a href="support.html">Support</a></li>
+
+<li><a href="admin.html">Admin</a></li>
+<li>
+<a href="wishlist.html">
+Wishlist
+</a>
+</li>
+
+<li>
+<a href="profile.html">
+Profile
+</a>
+</li>
+
+    </ul>
+
+    <button id="themeBtn">🌙</button>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Rent Furniture &
+            Appliances Easily
+        </h1>
+
+        <p>
+            Affordable Monthly Rentals for Students,
+            Professionals and Families.
+        </p>
+
+        <a href="products.html" class="btn">
+            Browse Products
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900"
+            alt="Furniture">
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+        <i class="fa-solid fa-couch"></i>
+        <h3>Premium Furniture</h3>
+        <p>Beds, Sofas, Tables and Chairs available on rent.</p>
+    </div>
+
+    <div class="feature-card">
+        <i class="fa-solid fa-tv"></i>
+        <h3>Modern Appliances</h3>
+        <p>TVs, Refrigerators and Washing Machines.</p>
+    </div>
+
+    <div class="feature-card">
+        <i class="fa-solid fa-truck"></i>
+        <h3>Fast Delivery</h3>
+        <p>Quick doorstep delivery and pickup service.</p>
+    </div>
+
+</section>
+
+<section class="categories">
+
+    <h2>Popular Categories</h2>
+
+    <div class="category-grid">
+
+        <div class="category">
+            🛏️
+            <h3>Beds</h3>
+        </div>
+
+        <div class="category">
+            🛋️
+            <h3>Sofas</h3>
+        </div>
+
+        <div class="category">
+            📺
+            <h3>TVs</h3>
+        </div>
+
+        <div class="category">
+            🧺
+            <h3>Washing Machines</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 RentEase. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", () => {
+
+        document.body.classList.toggle("dark");
+
+        if (document.body.classList.contains("dark")) {
+            themeBtn.innerHTML = "☀️";
+        } else {
+            themeBtn.innerHTML = "🌙";
+        }
+
+    });
+
+    const currentUser =
+        localStorage.getItem("currentUser");
+
+    if (currentUser) {
+
+        document.getElementById("userMenu").innerHTML = `
+
+        <div class="user-box">
+
+            <span class="user-icon">👤</span>
+
+            <span class="user-name">
+            Hi, ${currentUser}
+            </span>
+
+            <span class="divider">|</span>
+
+            <a href="#" onclick="logout()">
+            Logout
+            </a>
+
+        </div>
+
+        `;
+
+    }
+
+    function logout() {
+
+        localStorage.removeItem("currentUser");
+
+        window.location.href = "login.html";
+
+    }
+
+</script>
+```
+
+</body>
+
+</html>

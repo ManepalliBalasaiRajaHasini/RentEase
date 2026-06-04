@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental History</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">RentEase</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="products.html">Products</a></li>
+<li><a href="cart.html">Cart</a></li>
+<li><a href="rentals.html">Rentals</a></li>
+</ul>
+
+</nav>
+
+<div class="cart-container">
+
+<h1>Rental History</h1>
+
+<div id="history"></div>
+
+</div>
+
+<script>
+
+let rentals =
+JSON.parse(localStorage.getItem("rentals")) || [];
+
+const historyDiv =
+document.getElementById("history");
+
+if(rentals.length === 0){
+
+historyDiv.innerHTML =
+"<h2>No Rentals Yet</h2>";
+
+}else{
+
+rentals.forEach(order => {
+
+historyDiv.innerHTML += `
+
+<div class="cart-item">
+
+<h3>${order.name}</h3>
+
+<p><strong>Address:</strong> ${order.address}</p>
+
+<p><strong>Delivery Date:</strong> ${order.date}</p>
+
+<p><strong>Ordered On:</strong> ${order.orderedOn}</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

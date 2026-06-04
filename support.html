@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">RentEase</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="products.html">Products</a></li>
+
+<li><a href="rentals.html">Rentals</a></li>
+
+</ul>
+
+</nav>
+
+<div class="auth-container">
+
+<h1>Maintenance Request</h1>
+
+<form id="supportForm">
+
+<input
+type="text"
+id="product"
+placeholder="Product Name"
+required>
+
+<textarea
+id="issue"
+placeholder="Describe the issue"
+required></textarea>
+
+<button type="submit">
+Submit Request
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+document
+.getElementById("supportForm")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const request = {
+
+product:
+document.getElementById("product").value,
+
+issue:
+document.getElementById("issue").value,
+
+date:
+new Date().toLocaleDateString()
+
+};
+
+let requests =
+JSON.parse(localStorage.getItem("supportRequests")) || [];
+
+requests.push(request);
+
+localStorage.setItem(
+"supportRequests",
+JSON.stringify(requests)
+);
+
+alert("Request Submitted Successfully");
+
+document.getElementById("supportForm").reset();
+
+});
+
+</script>
+
+</body>
+
+</html>
